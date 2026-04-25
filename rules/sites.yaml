@@ -1,0 +1,113 @@
+# Seed rules for paywall-unlocker.
+#
+# Each top-level key is a domain (without scheme, without "www."). Subdomains
+# inherit the parent rule unless they have their own entry.
+#
+# Fields (all optional):
+#   user_agent:      googlebot | bingbot | facebookexternalhit | default
+#   referer:         string (URL) to send as Referer header
+#   clear_cookies:   true|false — clear all cookies for this domain before load
+#   remove_selectors:list of CSS selectors to strip after load
+#   url_rewrites:    list of {from: regex, to: replacement} applied before navigation
+#   block_patterns:  list of glob patterns for request URLs to block (paywall scripts)
+#
+# Start small. Add rules as you encounter sites the default strategies can't handle.
+# See CLAUDE.md "Adding a new site" for the workflow.
+
+nytimes.com:
+  user_agent: googlebot
+  referer: https://www.google.com/
+  clear_cookies: true
+  remove_selectors:
+    - "#gateway-content"
+    - "[data-testid='inline-message']"
+    - ".css-mcm29f"  # subscribe overlay (historical selector)
+
+ft.com:
+  user_agent: googlebot
+  referer: https://www.google.com/
+  clear_cookies: true
+  remove_selectors:
+    - ".barrier"
+    - ".o-teaser__barrier"
+
+wsj.com:
+  user_agent: googlebot
+  referer: https://www.google.com/
+  clear_cookies: true
+  remove_selectors:
+    - ".snippet-promotion"
+    - ".wsj-snippet-login"
+    - "[data-block-type='subscriber_only_marker']"
+
+washingtonpost.com:
+  user_agent: googlebot
+  referer: https://www.google.com/
+  clear_cookies: true
+  remove_selectors:
+    - ".paywall-overlay"
+    - "[data-qa='paywall']"
+
+economist.com:
+  user_agent: facebookexternalhit
+  referer: https://www.facebook.com/
+  clear_cookies: true
+  remove_selectors:
+    - ".layout-article-meter"
+    - ".paywall"
+
+bloomberg.com:
+  user_agent: googlebot
+  referer: https://www.google.com/
+  clear_cookies: true
+  remove_selectors:
+    - ".paywall"
+    - ".fence-body"
+    - "[data-component='paywall']"
+
+telegraph.co.uk:
+  user_agent: googlebot
+  referer: https://www.google.com/
+  clear_cookies: true
+  remove_selectors:
+    - ".premium-paywall"
+    - ".martech-placeholder"
+
+theatlantic.com:
+  user_agent: googlebot
+  referer: https://www.google.com/
+  clear_cookies: true
+  remove_selectors:
+    - ".c-metered-paywall"
+
+newyorker.com:
+  user_agent: googlebot
+  referer: https://www.google.com/
+  clear_cookies: true
+  remove_selectors:
+    - ".paywall-bar"
+    - "[class*='PaywallBar']"
+
+wired.com:
+  user_agent: googlebot
+  referer: https://www.google.com/
+  clear_cookies: true
+  remove_selectors:
+    - ".paywall-bar"
+    - ".gate-wrapper"
+
+medium.com:
+  user_agent: googlebot
+  referer: https://www.google.com/
+  clear_cookies: true
+  remove_selectors:
+    - ".meteredContent"
+    - "[data-testid='paywall']"
+
+nature.com:
+  user_agent: googlebot
+  referer: https://www.google.com/
+  clear_cookies: true
+  remove_selectors:
+    - ".c-article-access-provider"
+    - ".c-nature-box"
